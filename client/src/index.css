@@ -1,0 +1,88 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --accent: #1DB954;
+  --accent-light: #1ed760;
+  --surface: #121212;
+  --surface-2: #181818;
+  --surface-3: #282828;
+  --muted: #b3b3b3;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body, #root {
+  height: 100%;
+  overflow: hidden;
+}
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: var(--surface);
+  color: #fff;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.15); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: rgba(255,255,255,0.3); }
+
+/* Range input — remove default */
+input[type=range] { -webkit-appearance: none; appearance: none; background: transparent; }
+input[type=range]::-webkit-slider-thumb { -webkit-appearance: none; }
+input[type=range]:focus { outline: none; }
+
+/* Album spin */
+@keyframes albumSpin {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+
+/* Equalizer bars */
+@keyframes eq1 { 0%,100% { height: 6px; } 50% { height: 20px; } }
+@keyframes eq2 { 0%,100% { height: 14px; } 50% { height: 6px; } }
+@keyframes eq3 { 0%,100% { height: 10px; } 50% { height: 20px; } }
+
+.eq-bar-1 { animation: eq1 0.7s ease-in-out infinite; }
+.eq-bar-2 { animation: eq2 0.7s ease-in-out 0.15s infinite; }
+.eq-bar-3 { animation: eq3 0.7s ease-in-out 0.3s infinite; }
+
+/* Gradient text */
+.gradient-text {
+  background: linear-gradient(135deg, #1DB954, #1ed760, #00e5ff);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Glass card */
+.glass {
+  background: rgba(255,255,255,0.05);
+  backdrop-filter: blur(16px);
+  border: 1px solid rgba(255,255,255,0.06);
+}
+
+/* Shimmer loading */
+@keyframes shimmer {
+  0% { background-position: -200% center; }
+  100% { background-position: 200% center; }
+}
+
+.shimmer {
+  background: linear-gradient(90deg, #282828 25%, #333 50%, #282828 75%);
+  background-size: 200% auto;
+  animation: shimmer 1.5s linear infinite;
+}
+
+/* Progress bar glow */
+.progress-glow {
+  box-shadow: 0 0 8px var(--accent), 0 0 16px var(--accent-40);
+}
